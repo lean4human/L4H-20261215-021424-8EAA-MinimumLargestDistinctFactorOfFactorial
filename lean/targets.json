@@ -12,20 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "bdb2a3271062605d15b69bebf569c2d3355cd7c6c240fb2a62ca3a19011adb05",
-      "source": {
-        "revision": "2d4fdcbb3133c5617d0868fb86832a2425019371",
-        "path": "README.md",
-        "sha256": "844e708d38a887db27eaff443a900f223d050a2d85803d5d50f073c732f307bf",
-        "authors": [
-          "Paul Erdős",
-          "Richard K. Guy",
-          "John L. Selfridge"
-        ],
-        "locator": "Erdős, Guy, and Selfridge, printed page 244 immediately after Theorem 3. Compare Erdős and Graham, printed page 75 after equation 6.",
-        "prior_credit": "The 1980 survey attributes the minimum-offset order of magnitude to Erdős and Selfridge. Erdős, Guy, and Selfridge proved two-sided bounds in 1982. Terence Tao highlighted further prime intervals, Samuel Mausberg provided a thirteen-layer lower bound, and Shouqiao Wang gave the exact coefficient in a proposed proof and its subsequent Lean formalization."
-      },
       "reading": {
         "en": {
           "statement": "For each integer $n\\ge 3$, let $f(n)$ be the least possible value of $a_k$ over all factorizations\n$$\nn!=a_1a_2\\cdots a_k,\\qquad n<a_1<a_2<\\cdots<a_k.\n$$\nErdős, Guy, and Selfridge proved that there are constants $0<c_1<c_2$ such that, for all sufficiently large $n$,\n$$\n2n+c_1\\frac{n}{\\log n}<f(n)<2n+c_2\\frac{n}{\\log n}.\n$$\nDoes there exist a real constant $c$ such that\n$$\nf(n)=2n+c\\frac{n}{\\log n}+o\\!\\left(\\frac{n}{\\log n}\\right)\n\\qquad(n\\to\\infty)?\n$$\nIf so, what is $c$? The coefficient is uniquely determined by the limit\n$$\n\\lim_{n\\to\\infty}\\frac{(f(n)-2n)\\log n}{n}.\n$$",
@@ -37,7 +23,45 @@
           "title": "阶乘分解为互异大因子时最大因子最小值的二阶渐近式",
           "value": "问题要求确定最小可行最大因子与阶乘参数两倍之差是否有确定的二阶系数。形式化目标明确写出了分解约束和余项的尺度。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "n ≥ 3 时单因子 n! 合法，n = 3 时最小上界恰为 6。n < 3 的总化及分母在低端的行为只在有限前缀出现。",
+        "correspondence": {
+          "conclusion": "存在固定实系数，使实数误差 f(n)−(2n+c·n/ln n) 在自然数 atTop 是 n/ln n 的小 o。唯一系数等于规范化超额的极限。",
+          "correspondence": "前向由原分解构造有限集，反向排序有限集。若最小上界大于其中的最大项，最大项自身给出更小上界。对实数误差除以最终为正的尺度即可得到显示的极限，反向乘回同一尺度。",
+          "definitions": "把严格递增的因子列当作 Finset，区间左开右闭，乘积不变。取上界的最小值等于在所有分解中取最大项的最小值。",
+          "hypotheses": "n 为自然数且定义的有效区间从 3 开始。各因子严格大于 n、互异、有限且至少一个，分解的长度可变。",
+          "reviewer": "site-review-voJaVYwbiAHmD2SN5BZwOm7Dt3ZRqxO8ELx-2D63M48",
+          "scope": "审核的是 1982 年原刊的完整存在断言。1980 年的偏移记法通过 a_j=n+i_j 对应同一极值。附带给出固定全范围上游证明的有理见证。",
+          "source_statement": "EGS82 印本第 244 页定理 3 后从 No doubt there is a constant c 起的段落明确写出加法小 o。ErGr80 印本第 75 页式（6）及其后记载可变因子数及未知精确系数。"
+        },
+        "dependencies": "冻结文件只导入 Mathlib。固定上游 Definitions.lean 第 23–72、74–103 行给出同一端点和二阶目标，经谓词等价把闭合上游定理迁移到冻结目标。",
+        "domains": "自然数阶乘参数、因子和候选端点。实数域承载系数、自然对数、超额及小 o。",
+        "evidence": {
+          "audit_sha256": "be3dec1e066a696473fe3f0fcd3666f1de71198e4393b26c24718e16d300af88",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1cfd4374a8dc1ad4ae228bb851f6266d1b1e01cf711c85f33d5fefb6a75c6e6e"
+        },
+        "nonvacuity": "单因子保证可行上界集合非空，自然数良序给出达到的最小值。尺度最终为正并且系数唯一。",
+        "preparer": "site-publication-2d4fdcbb3133c5617d0868fb86832a2425019371",
+        "reviewer": "site-review-voJaVYwbiAHmD2SN5BZwOm7Dt3ZRqxO8ELx-2D63M48",
+        "source_sha256": "844e708d38a887db27eaff443a900f223d050a2d85803d5d50f073c732f307bf",
+        "target_digest": "bdb2a3271062605d15b69bebf569c2d3355cd7c6c240fb2a62ca3a19011adb05"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős",
+          "Richard K. Guy",
+          "John L. Selfridge"
+        ],
+        "locator": "Erdős, Guy, and Selfridge, printed page 244 immediately after Theorem 3. Compare Erdős and Graham, printed page 75 after equation 6.",
+        "path": "README.md",
+        "prior_credit": "The 1980 survey attributes the minimum-offset order of magnitude to Erdős and Selfridge. Erdős, Guy, and Selfridge proved two-sided bounds in 1982. Terence Tao highlighted further prime intervals, Samuel Mausberg provided a thirteen-layer lower bound, and Shouqiao Wang gave the exact coefficient in a proposed proof and its subsequent Lean formalization.",
+        "revision": "2d4fdcbb3133c5617d0868fb86832a2425019371",
+        "sha256": "844e708d38a887db27eaff443a900f223d050a2d85803d5d50f073c732f307bf"
+      },
+      "state": "ready",
+      "target_digest": "bdb2a3271062605d15b69bebf569c2d3355cd7c6c240fb2a62ca3a19011adb05"
     }
   }
 }
