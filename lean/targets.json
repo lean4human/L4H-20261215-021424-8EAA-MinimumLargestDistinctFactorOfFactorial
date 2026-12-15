@@ -9,5 +9,35 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-021424-8EAA-MinimumLargestDistinctFactorOfFactorial",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "bdb2a3271062605d15b69bebf569c2d3355cd7c6c240fb2a62ca3a19011adb05",
+      "source": {
+        "revision": "edb7a19f9bd87bea98ae02ee21806f1f07c02672",
+        "path": "README.md",
+        "sha256": "378fdfd6b5f74bb8f6923e360de9966bc209fa54979aa4b2e3e1758695c3c7e0",
+        "authors": [
+          "Paul Erdős",
+          "Richard K. Guy",
+          "John L. Selfridge"
+        ],
+        "locator": "Erdős, Guy, and Selfridge, printed page 244 immediately after Theorem 3. Compare Erdős and Graham, printed page 75 after equation 6.",
+        "prior_credit": "The 1980 survey attributes the minimum-offset order of magnitude to Erdős and Selfridge. Erdős, Guy, and Selfridge proved two-sided bounds in 1982. Terence Tao highlighted further prime intervals, Samuel Mausberg provided a thirteen-layer lower bound, and Shouqiao Wang gave the exact coefficient in a proposed proof and its subsequent Lean formalization."
+      },
+      "reading": {
+        "en": {
+          "statement": "For each integer $n\\ge 3$, let $f(n)$ be the least possible value of $a_k$ over all factorizations\n$$\nn!=a_1a_2\\cdots a_k,\\qquad n<a_1<a_2<\\cdots<a_k.\n$$\nErdős, Guy, and Selfridge proved that there are constants $0<c_1<c_2$ such that, for all sufficiently large $n$,\n$$\n2n+c_1\\frac{n}{\\log n}<f(n)<2n+c_2\\frac{n}{\\log n}.\n$$\nDoes there exist a real constant $c$ such that\n$$\nf(n)=2n+c\\frac{n}{\\log n}+o\\!\\left(\\frac{n}{\\log n}\\right)\n\\qquad(n\\to\\infty)?\n$$\nIf so, what is $c$? The coefficient is uniquely determined by the limit\n$$\n\\lim_{n\\to\\infty}\\frac{(f(n)-2n)\\log n}{n}.\n$$",
+          "title": "The Second-Order Term for the Least Possible Largest Factor of a Factorial",
+          "value": "The conjecture asks whether the excess of the least possible largest factor over twice the factorial argument has a definite second-order coefficient. The factorization constraints and the remainder are both explicit in the target."
+        },
+        "zh": {
+          "statement": "对每个整数 $n\\ge 3$，令 $f(n)$ 为下列分解中最大因子 $a_k$ 能取到的最小值。\n$$\nn!=a_1a_2\\cdots a_k,\\qquad n<a_1<a_2<\\cdots<a_k.\n$$\nErdős、Guy 和 Selfridge 证明了存在常数 $0<c_1<c_2$，使得对充分大的 $n$ 有\n$$\n2n+c_1\\frac{n}{\\log n}<f(n)<2n+c_2\\frac{n}{\\log n}.\n$$\n是否存在实常数 $c$，使得\n$$\nf(n)=2n+c\\frac{n}{\\log n}+o\\!\\left(\\frac{n}{\\log n}\\right)\n\\qquad(n\\to\\infty)?\n$$\n若存在，$c$ 是多少？它由下列极限唯一确定。\n$$\n\\lim_{n\\to\\infty}\\frac{(f(n)-2n)\\log n}{n}.\n$$",
+          "title": "阶乘分解为互异大因子时最大因子最小值的二阶渐近式",
+          "value": "问题要求确定最小可行最大因子与阶乘参数两倍之差是否有确定的二阶系数。形式化目标明确写出了分解约束和余项的尺度。"
+        }
+      }
+    }
+  }
 }
