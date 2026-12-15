@@ -15,9 +15,9 @@
       "state": "preparing",
       "target_digest": "bdb2a3271062605d15b69bebf569c2d3355cd7c6c240fb2a62ca3a19011adb05",
       "source": {
-        "revision": "edb7a19f9bd87bea98ae02ee21806f1f07c02672",
+        "revision": "2d4fdcbb3133c5617d0868fb86832a2425019371",
         "path": "README.md",
-        "sha256": "378fdfd6b5f74bb8f6923e360de9966bc209fa54979aa4b2e3e1758695c3c7e0",
+        "sha256": "844e708d38a887db27eaff443a900f223d050a2d85803d5d50f073c732f307bf",
         "authors": [
           "Paul Erdős",
           "Richard K. Guy",
