@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "n 为 0、1、2 时 Lean 把 f 设为 0。n 为 3 时合法单因子是 6。",
+      "clause": "factorial-domain",
+      "conclusion": "固定有限起点后，全部充分大的整数都受同一渐近结论约束。",
+      "definitions": "Nat.factorial 表示原刊的整数阶乘，ℕ 与下界 3 一起给出定义域。",
+      "dependencies": "这一条仅用自然数阶乘、自然数序和 atTop 的有限前缀不变性。",
+      "hypotheses": "逐点的定义使用 3 ≤ n。自然数 atTop 最终满足同一个下界。",
+      "nonvacuity": "对每个 n ≥ 3，n! > n 保证存在单因子分解，定义在整个有效域有意义。",
+      "quantifiers": "原刊以阶乘参数 n 取整数，冻结稿从 3 起定义并沿自然数趋于无穷。",
+      "scope_and_credit": "EGS82 印本第 243 页式（0）、（3）和第 244 页定理 3 前定义。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "左端 n 被排除，右端 m 允许取到。有效域上的阶乘大于 1，空积也无法满足乘积等式。",
+      "clause": "finite-distinct-factors",
+      "conclusion": "递增列表可去顺序变成 S。把 S 递增排序又得到同积的严格递增因子列表。",
+      "definitions": "Finset ℕ 表示有限互异整数。Ioc n m 的成员满足 n < a 且 a ≤ m。",
+      "dependencies": "依赖 Finset 的集合、成员关系和有限积，以及整数乘法交换性。",
+      "hypotheses": "S.Nonempty 要求至少一个因子。集合积为 n! 精确保存所求分解条件。",
+      "nonvacuity": "S 取 {n!} 且 m 取 n! 即可同时满足非空、区间和乘积三个条件。",
+      "quantifiers": "固定 n 和候选上端 m 后，存在一个有限集合 S，且其每个元素满足同一端点约束。",
+      "scope_and_credit": "对应 EGS82 第 243 页式（3）和 ErGr80 第 75 页式（6）的严格不等式。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "k = 1 允许。n = 5 时单因子 120 和两因子 10、12 都可用。",
+      "clause": "variable-number-and-product",
+      "conclusion": "有限集与严格递增因子列表双向转换，分解的可行性和最大项都被保留。",
+      "definitions": "从 S 到有序列表的长度为 S.card，各因子在集合积中恰出现一次。",
+      "dependencies": "所需事实是有限集基数、可排序性及有限乘积与排列无关。",
+      "hypotheses": "因子数唯一的限制是正数，另有严格下界、互异性及阶乘乘积。",
+      "nonvacuity": "对任何 n ≥ 3 可令 k = 1，因此为因子数留出的量化范围有见证。",
+      "quantifiers": "每个分解有自己的变量 k。Lean 量化 S，于是 k 等于该见证的基数。",
+      "scope_and_credit": "ErGr80 第 75 页式（6）后明写 where k is variable。后面的最大 k 另有独立公式。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "上界允许比见证的最大项大，但取最小时两者必相等。有限域外的占位值不参与渐近。",
+      "clause": "minimize-the-largest",
+      "conclusion": "若 m 是最小可行上界而见证最大元小于 m，该最大元本身会成为更小的可行上界，矛盾。",
+      "definitions": "sInf 作用于存在合法有限集的自然数上界。每个集合 S 的实际最大元为 max S。",
+      "dependencies": "用自然数良序、非空有限集的最大元与 Ioc 的右闭条件。",
+      "hypotheses": "集合非空且因子数有限，所以 max S 存在。{n!} 保证候选上界集合非空。",
+      "nonvacuity": "n! 给出有限可行上界，自然数良序使 sInf 是可达到的最小值。",
+      "quantifiers": "先对同一 n 的每一个合法分解取最大因子，再在全部合法分解之间取最小值。",
+      "scope_and_credit": "EGS82 第 244 页定义 f(n)。ErGr80 中 a_j = n+i_j，故 f(n) = n+min i_k。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Lean 使用实数减法保留误差的符号。对数和除法在 n 为 0、1 时的总化只涉及有限前缀。",
+      "clause": "real-coefficient",
+      "conclusion": "规范化超额若收敛，极限就是该固定系数。固定上游定理以确切有理值给出一个实数见证。",
+      "definitions": "c 为实数，n 和 f(n) 在二阶渐近运算中都转为实数。",
+      "dependencies": "唯一性来自实数极限唯一及对数在 1 以上为正。原刊量级界提供正性背景。",
+      "hypotheses": "冻结目标没有额外的系数范围前提。用原刊定理 3 可另推系数落在其正上下界之间。",
+      "nonvacuity": "在 n ≥ 3，比例 n/ln n 严格为正，两个不同常数无法给出同一规范化极限。",
+      "quantifiers": "实常数 c 一次取定，位于小 o 的整个 atTop 断言之外。",
+      "scope_and_credit": "Mausberg 给出同一分数的下极限下界。Wang 的固定稿给出匹配上界并将其确认为极限。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=0、1 处总化的对数或除法以及 n=2 的占位值均位于有限前缀。",
+      "clause": "additive-little-o",
+      "conclusion": "误差除以尺度趋于零，当且仅当规范化超额 (f(n)−2n)ln(n)/n 趋于 c。",
+      "definitions": "误差是实数 f(n) 减去 2n+c·n/ln n。右侧比较函数是同一个 n/ln n。",
+      "dependencies": "依赖 Mathlib 的 IsLittleO、Filter.atTop 与 Real.log。上游归一化使用同一实尺度。",
+      "hypotheses": "趋向无穷使用自然数 atTop。自然对数在有效域内为正且分母可约去。",
+      "nonvacuity": "n/ln n 在 n≥3 始终非零，因此比例极限确实检验二阶误差。",
+      "quantifiers": "对任意 ε > 0，所有充分大的自然数 n 上，误差绝对值至多 ε 乘以二阶尺度。",
+      "scope_and_credit": "EGS82 第 244 页定理 3 后的式子保留了精确小 o。Wang 固定主定理处理整个 atTop。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1cfd4374a8dc1ad4ae228bb851f6266d1b1e01cf711c85f33d5fefb6a75c6e6e",
+  "repository": "lean4human/L4H-20261215-021424-8EAA-MinimumLargestDistinctFactorOfFactorial",
+  "reviewer_operation": "site-review-voJaVYwbiAHmD2SN5BZwOm7Dt3ZRqxO8ELx-2D63M48",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "原刊第 243 页式（0）、（3）和第 244 页对 f 的定义覆盖全部合法分解。有限集与严格递增列表双向转换，最小上界即最小可行最大项。第 244 页定理 3 后的完整命题是固定实系数的加法小 o，Lean 在同样的自然数极限和尺度上表达它，证明 P 或证其否定都能回答该存在断言。ErGr80 第 75 页的最小偏移加上 n 得到同一 f。阅读标题与题面的系数问句由唯一规范化极限解释，所核固定上游定理给出该极限的有理值。",
+  "source_digest": "844e708d38a887db27eaff443a900f223d050a2d85803d5d50f073c732f307bf",
+  "target_id": "proposition"
+}
